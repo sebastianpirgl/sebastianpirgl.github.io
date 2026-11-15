@@ -1570,3 +1570,15 @@ html.lenis, html.lenis body { height: auto; }
   color: #fff;
   border-bottom-color: var(--text);
 }
+
+/* Odkaz „Privacy & web notes“ v patičce */
+.page-footer .footer-sep { margin: 0 10px; opacity: .6; }
+.page-footer .footer-link { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: color .25s ease, border-color .25s ease; }
+.page-footer .footer-link:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* Kurziva v menu (CV, About…) se v Safari nesmí useknout */
+.menu-link .menu-word {
+  display: inline-block;
+  padding: 0.08em 0.18em 0.04em 0;
+  margin: -0.08em -0.18em -0.04em 0;
+}
