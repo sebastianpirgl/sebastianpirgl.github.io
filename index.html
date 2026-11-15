@@ -16,6 +16,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet" />
 
+  <!-- Režim a jazyk – nastaví se hned, aby stránka neproblikla -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem("pirgl-theme"); l = localStorage.getItem("pirgl-lang"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+      if (l === "de") d.lang = "de";
+    })();
+  </script>
   <!-- Styles -->
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -80,6 +90,14 @@
         <button class="menu-trigger" type="button" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
+      </div>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-on" data-lang="en" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" lang="de">DE</button>
+          <span class="lang-dot" aria-hidden="true"></span>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Light / dark mode"></button>
       </div>
     </header>
 
@@ -304,5 +322,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
   <script src="script.js"></script>
+  <script src="i18n.js"></script>
 </body>
 </html>

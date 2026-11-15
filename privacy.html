@@ -45,6 +45,9 @@
       pointer-events: none; user-select: none; }
     @media (max-width: 700px) { :root { --pad-x: 24px; } h1 { margin-top: 48px; } .eagle { width: 110px; } }
   </style>
+  <script>
+    (function () { try { if (localStorage.getItem("pirgl-lang") === "de") document.documentElement.lang = "de"; } catch (e) {} })();
+  </script>
 </head>
 <body>
   <header class="wrap"><a class="back" href="index.html">← Back to pirgl.com</a></header>
@@ -95,6 +98,7 @@
   </main>
 
   <footer><div class="wrap"><div>© <span id="y">2026</span> Sebastian Pirgl</div><div><a class="back" href="index.html#top">Back to top ↑</a></div></div></footer>
-  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script src="i18n.js"></script>
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
 </body>
 </html>

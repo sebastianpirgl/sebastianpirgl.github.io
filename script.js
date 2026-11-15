@@ -153,9 +153,8 @@ document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el))
 /* ---------- Subtle scroll-driven hue shift on --bg-dark ---------- */
 (function () {
   const root = document.documentElement;
-  // Skip the warm→cool hue shift in system light mode — let the CSS vars rule.
-  const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-  if (prefersLight) return;
+  // Ve světlém režimu se posun odstínu nepoužívá – barvy řídí CSS proměnné.
+  const isLight = () => root.getAttribute("data-theme") === "light";
   // Warm at top, cool at bottom
   const warm = { r: 12, g: 13, b: 10 };  // #0c0d0a
   const cool = { r: 8,  g: 11, b: 22 };  // #080b16
@@ -165,6 +164,7 @@ document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el))
   }
 
   function updateHue() {
+    if (isLight()) { root.style.removeProperty("--bg-dark"); return; }
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     if (docH <= 0) return;
     const t = Math.max(0, Math.min(1, window.scrollY / docH));
@@ -176,6 +176,7 @@ document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el))
 
   window.addEventListener("scroll", updateHue, { passive: true });
   window.addEventListener("resize", updateHue, { passive: true });
+  window.addEventListener("pirgl-theme", updateHue);
   updateHue();
 })();
 
