@@ -1582,3 +1582,6 @@ html.lenis, html.lenis body { height: auto; }
   padding: 0.08em 0.18em 0.04em 0;
   margin: -0.08em -0.18em -0.04em 0;
 }
+
+/* Patička: copyright a Privacy pod sebou */
+.page-footer .footer-left { display: flex; flex-direction: column; gap: 8px; }
